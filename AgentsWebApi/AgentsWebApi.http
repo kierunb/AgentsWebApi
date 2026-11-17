@@ -1,0 +1,11 @@
+@AgentsWebApi_HostAddress = http://localhost:5027
+
+GET {{AgentsWebApi_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{AgentsWebApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

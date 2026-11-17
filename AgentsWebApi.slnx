@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="readme.md" />
+  </Folder>
+  <Project Path="AgentsWebApi/AgentsWebApi.csproj" />
+  <Project Path="AGUIClientConsoleApp/AGUIClientConsoleApp.csproj" Id="0c9e4ad4-b794-4c0a-ac77-fdf4b6befeba" />
+</Solution>
