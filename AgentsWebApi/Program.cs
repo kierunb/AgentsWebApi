@@ -1,14 +1,17 @@
 using AgentsWebApi.Agents;
+using AgentsWebApi.Commands;
 using AgentsWebApi.Configuration;
 using AgentsWebApi.Extensions;
 using AgentsWebApi.Services;
 using AgentsWebApi.Workflows;
+using JasperFx;
 using Microsoft.Agents.AI.DevUI;
 using Microsoft.Agents.AI.Hosting;
 using Microsoft.Agents.AI.Hosting.AGUI.AspNetCore;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Options;
 using Scalar.AspNetCore;
+using Wolverine;
 
 // todo:
 // - add global exception handling middleware
@@ -78,6 +81,13 @@ builder
 
 #endregion
 
+builder.Host.UseWolverine(options =>
+{
+    options
+        .PublishMessage<BackgroundSampleCommand>()
+        .ToLocalQueue("background-sample-commands");
+});
+
 var app = builder.Build();
 
 // HTTP request pipeline
@@ -103,3 +113,6 @@ app.MapOpenAIResponses(assistantAgent);
 app.MapAGUIServer(assistantAgent, "/agui/assistant");
 
 await app.RunAsync();
+
+//JasperFx built in diagnostics and utility tools
+//return await app.RunJasperFxCommands(args);   

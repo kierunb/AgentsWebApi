@@ -16,9 +16,11 @@ public sealed class SampleEndpoint : IEndpoint
 
     private static async Task<Results<Ok<SampleResponse>, NotFound>> Handle(
         SampleRequest request,
+        ILogger<SampleEndpoint> logger,
         CancellationToken cancellationToken
     )
     {
+        logger.LogInformation("Handling SampleRequest: {Name}", request.Name);
         return TypedResults.Ok(
             new SampleResponse($"Hello from the sample endpoint, {request.Name}!")
         );
