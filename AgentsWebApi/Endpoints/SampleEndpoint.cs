@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace AgentsWebApi.Endpoints;
 
-public sealed class SampleEndpoint : IEndpoint
+public sealed partial class SampleEndpoint : IEndpoint
 {
     public sealed record SampleRequest([Required][MinLength(3)] string Name);
 
@@ -20,9 +20,12 @@ public sealed class SampleEndpoint : IEndpoint
         CancellationToken cancellationToken
     )
     {
-        logger.LogInformation("Handling SampleRequest: {Name}", request.Name);
+        LogHandlingSampleRequest(logger, request.Name);
         return TypedResults.Ok(
             new SampleResponse($"Hello from the sample endpoint, {request.Name}!")
         );
     }
+
+    [LoggerMessage(Level = LogLevel.Information, Message = "Handling SampleRequest: {Name}")]
+    private static partial void LogHandlingSampleRequest(ILogger logger, string name);
 }

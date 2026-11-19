@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace AgentsWebApi.Services;
 
-internal sealed class GlobalExceptionHandler(
+internal sealed partial class GlobalExceptionHandler(
     IProblemDetailsService problemDetailsService,
     ILogger<GlobalExceptionHandler> logger
 ) : IExceptionHandler
@@ -14,7 +14,7 @@ internal sealed class GlobalExceptionHandler(
         CancellationToken cancellationToken
     )
     {
-        logger.LogError(exception, "Unhandled exception occurred");
+        LogUnhandledException(logger, exception);
 
         httpContext.Response.StatusCode = exception switch
         {
@@ -36,4 +36,7 @@ internal sealed class GlobalExceptionHandler(
             }
         );
     }
+
+    [LoggerMessage(Level = LogLevel.Error, Message = "Unhandled exception occurred")]
+    private static partial void LogUnhandledException(ILogger logger, Exception exception);
 }

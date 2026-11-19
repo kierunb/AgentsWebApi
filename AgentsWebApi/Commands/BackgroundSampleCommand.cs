@@ -7,7 +7,7 @@ public sealed record BackgroundSampleCommand(
     string Description
 );
 
-public sealed class BackgroundSampleCommandHandler(
+public sealed partial class BackgroundSampleCommandHandler(
     ILogger<BackgroundSampleCommandHandler> logger
 )
 {
@@ -16,8 +16,8 @@ public sealed class BackgroundSampleCommandHandler(
         CancellationToken cancellationToken
     )
     {
-        logger.LogInformation(
-            "Processing background command {CommandId}: {OriginatorId}, {Title}, {Description}",
+        LogProcessingBackgroundCommand(
+            logger,
             command.CommandId,
             command.OriginatorId,
             command.Title,
@@ -26,6 +26,24 @@ public sealed class BackgroundSampleCommandHandler(
 
         await Task.Delay(TimeSpan.FromSeconds(5), cancellationToken);
 
-        logger.LogInformation("Background command {CommandId} processed", command.CommandId);
+        LogBackgroundCommandProcessed(logger, command.CommandId);
     }
+
+    [LoggerMessage(
+        Level = LogLevel.Information,
+        Message = "Processing background command {CommandId}: {OriginatorId}, {Title}, {Description}"
+    )]
+    private static partial void LogProcessingBackgroundCommand(
+        ILogger logger,
+        Guid commandId,
+        Guid originatorId,
+        string title,
+        string description
+    );
+
+    [LoggerMessage(
+        Level = LogLevel.Information,
+        Message = "Background command {CommandId} processed"
+    )]
+    private static partial void LogBackgroundCommandProcessed(ILogger logger, Guid commandId);
 }
