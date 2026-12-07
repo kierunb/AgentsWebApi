@@ -11,21 +11,18 @@
     <PackageReference Include="Microsoft.Agents.AI.DurableTask" Version="1.16.0" />
     <PackageReference Include="Microsoft.Agents.AI.Foundry" Version="1.5.0" />
     <PackageReference Include="Microsoft.Agents.AI.Harness" Version="1.28.0" />
-    <PackageReference
-      Include="Microsoft.Agents.AI.Hosting.AGUI.AspNetCore"
-      Version="1.28.0-preview.261106.1"
-    />
-    <PackageReference
-      Include="Microsoft.Agents.AI.Hosting.AspNetCore"
-      Version="1.28.0-preview.261106.1"
-    />
+    <PackageReference Include="Microsoft.Agents.AI.Hosting.AGUI.AspNetCore" Version="1.28.0-preview.261106.1" />
+    <PackageReference Include="Microsoft.Agents.AI.Hosting.AspNetCore" Version="1.28.0-preview.261106.1" />
     <PackageReference Include="Microsoft.Agents.AI.OpenAI" Version="1.28.0" />
     <PackageReference Include="Microsoft.Agents.AI.Workflows" Version="1.28.0" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0" />
     <PackageReference Include="Microsoft.Extensions.Caching.Hybrid" Version="11.0.0" />
     <PackageReference Include="Microsoft.Extensions.Http.Resilience" Version="11.0.0" />
     <PackageReference Include="Microsoft.OpenTelemetry" Version="1.2.0" />
-    <PackageReference Include="OpenTelemetry.Instrumentation.Runtime" Version="1.20.1" />
-    <PackageReference Include="Scalar.AspNetCore" Version="2.19.0" />
+    <PackageReference Include="OpenTelemetry.Instrumentation.Runtime" Version="1.21.0" />
+    <PackageReference Include="Scalar.AspNetCore" Version="2.20.0" />
+    <PackageReference Include="WolverineFx" Version="6.64.0" />
+    <PackageReference Include="WolverineFx.EntityFrameworkCore" Version="6.64.0" />
+    <PackageReference Include="WolverineFx.RuntimeCompilation" Version="6.64.0" />
   </ItemGroup>
 </Project>
